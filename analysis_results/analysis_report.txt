@@ -1,0 +1,89 @@
+ESE 5420: TEACHER-FEEDBACK ANALYSIS
+
+METHOD AND PROVENANCE
+Repository baseline preserved. New analysis implements minimum-CV and native-support 1-SE models.
+1-SE is a heuristic because temporal folds overlap. EN mixing ratio stays fixed along its selected path.
+CV search: 20 lasso vs 80 EN candidates, disclosed expanded EN budget.
+200 paired seven-day training-block refits per setting (800 total). No top-k supports.
+2000 paired block-bootstrap evaluation draws. Intervals condition on fitted models.
+Tolerance margin was fixed at 0.01 log-MAE before final evaluation; one-sided tolerance, not equivalence.
+
+CHOSEN PARAMETERS
+lasso_min: alpha=0.0006951928, L1 ratio=1.0, CV MAE=0.698741, 1-SE cutoff=0.722258
+lasso_1se: alpha=0.054555948, L1 ratio=1.0, CV MAE=0.718272, 1-SE cutoff=0.722258
+elastic_net_min: alpha=0.0011288379, L1 ratio=0.8, CV MAE=0.698741, 1-SE cutoff=0.722266
+elastic_net_1se: alpha=0.054555948, L1 ratio=0.8, CV MAE=0.714471, 1-SE cutoff=0.722266
+
+DEVELOPMENT CHECKPOINT (5897 ARTICLES)
+training_mean: MAE=0.657210, 95% CI=[0.6361624264848058, 0.6693582705691163], RMSE=0.868100
+training_median: MAE=0.631284, 95% CI=[0.6123974873699388, 0.64419341536455], RMSE=0.884510
+lasso_min: MAE=0.595471, 95% CI=[0.5761560625558514, 0.6066468623216563], RMSE=0.816710
+lasso_1se: MAE=0.627550, 95% CI=[0.6074945599525721, 0.6393308148325972], RMSE=0.842847
+elastic_net_min: MAE=0.595610, 95% CI=[0.5762450828047423, 0.6068169292702634], RMSE=0.816812
+elastic_net_1se: MAE=0.621096, 95% CI=[0.6013929842618507, 0.632721248713428], RMSE=0.837560
+
+NATIVE FEATURE-SELECTION STABILITY
+lasso_min: selected 39.38 on average (range 36-42), mean Jaccard=0.8611012717861977, chance-corrected stability=0.2873083047153395
+lasso_1se: selected 8.50 on average (range 6-11), mean Jaccard=0.8434030595312004, chance-corrected stability=0.8904181220934831
+elastic_net_min: selected 38.75 on average (range 35-42), mean Jaccard=0.8454736368439778, chance-corrected stability=0.2954946159368269
+elastic_net_1se: selected 10.35 on average (range 8-15), mean Jaccard=0.8072078493073912, chance-corrected stability=0.8550237418858206
+Pairwise Jaccards are dependent; the distribution is descriptive, not thousands of independent replications.
+High overlap for dense supports can be mechanical; do not interpret without list size and chance correction.
+
+KNOWN-TRUTH SIMULATION
+ rho         setting  precision  precision_lo  precision_hi   recall  recall_lo  recall_hi  selected
+ 0.0       lasso_min   0.440863      0.362667      0.520898 1.000000   1.000000   1.000000 14.500000
+ 0.0       lasso_1se   0.757612      0.685398      0.829377 1.000000   1.000000   1.000000  7.166667
+ 0.0 elastic_net_min   0.412707      0.341209      0.496613 1.000000   1.000000   1.000000 15.466667
+ 0.0 elastic_net_1se   0.720376      0.648446      0.791410 1.000000   1.000000   1.000000  7.533333
+ 0.5       lasso_min   0.391064      0.345906      0.446266 1.000000   1.000000   1.000000 14.133333
+ 0.5       lasso_1se   0.620118      0.557800      0.682694 1.000000   1.000000   1.000000  8.700000
+ 0.5 elastic_net_min   0.361009      0.317046      0.407523 1.000000   1.000000   1.000000 15.700000
+ 0.5 elastic_net_1se   0.571769      0.513425      0.639007 1.000000   1.000000   1.000000  9.500000
+ 0.9       lasso_min   0.229259      0.211441      0.246654 0.973333   0.946667   0.993333 22.133333
+ 0.9       lasso_1se   0.318544      0.293152      0.348758 0.980000   0.960000   1.000000 16.100000
+ 0.9 elastic_net_min   0.205933      0.192815      0.219750 0.973333   0.946667   0.993333 24.333333
+ 0.9 elastic_net_1se   0.267967      0.249125      0.289344 0.986667   0.966667   1.000000 19.066667
+Simulation intervals resample 30 independent generated datasets per rho, not dependent Jaccard pairs.
+
+FINAL HOLDOUT (SCORED ONCE; 9112 ARTICLES)
+training_mean: MAE=0.698403, 95% CI=[0.6790020966508625, 0.7215151779231389], RMSE=0.912977
+training_median: MAE=0.656893, 95% CI=[0.6388025560817402, 0.6789865391461781], RMSE=0.911966
+lasso_min: MAE=0.635793, 95% CI=[0.6182361173808826, 0.6570114971299916], RMSE=0.861775
+lasso_1se: MAE=0.663113, 95% CI=[0.6442846847913637, 0.6857302448871572], RMSE=0.884954
+elastic_net_min: MAE=0.635900, 95% CI=[0.6182994094866656, 0.6571253775983575], RMSE=0.861833
+elastic_net_1se: MAE=0.656649, 95% CI=[0.6380151852124337, 0.6789492593273424], RMSE=0.880303
+elastic_net_min - lasso_min: difference=0.000107, paired 95% CI=[6.764669377037624e-05, 0.00015645262132575873], upper < 0.01: True
+elastic_net_1se - lasso_1se: difference=-0.006464, paired 95% CI=[-0.007188571616069428, -0.005862119908248593], upper < 0.01: True
+lasso_1se - lasso_min: difference=0.027321, paired 95% CI=[0.02287251023083104, 0.03216537125453477], upper < 0.01: False
+elastic_net_1se - elastic_net_min: difference=0.020749, paired 95% CI=[0.016786717775904323, 0.024913892622813006], upper < 0.01: False
+lasso_min - training_mean: difference=-0.062610, paired 95% CI=[-0.06938598491953142, -0.05667084963875011], upper < 0.01: True
+lasso_min - training_median: difference=-0.021101, paired 95% CI=[-0.02869244288241623, -0.013266926817520173], upper < 0.01: True
+
+LIMITATIONS AND INTERPRETATION
+The prior 0.0617 checkpoint improvement over the training mean was modest; the median is a stronger MAE reference.
+Stability is conditional on chosen penalties. It does not establish causal relevance or ground truth on news data.
+Share exposure time, upstream topic-feature construction, temporal drift and single-site data limit generalization.
+The 0.01 margin is a transparent design choice, not a known economic threshold. Both predeclared comparisons are reported.
+Do not change grids, margins, thresholds or model choices after the saved final holdout result.
+
+SOURCES
+Dataset: https://archive.ics.uci.edu/dataset/332/online+news+popularity (CC BY 4.0).
+Nogueira, Sechidis and Brown (2018): https://jmlr.org/papers/v18/17-514.html
+Original repository: https://github.com/asa287/ESE-5420-project
+
+AI USE
+Codex wrote and executed the updated analysis. Team members should review the code and outputs before attributing independent verification to themselves.
+
+INTERPRETATION OF THE OBSERVED RESULTS
+At minimum-CV settings, final MAEs are 0.635793 (lasso) and 0.635900 (elastic net). Both are dense.
+The 1-SE choices reduce the average native support from 39.38 to 8.50 for lasso and from 38.75 to 10.35 for elastic net.
+At 1-SE, lasso has greater descriptive stability than elastic net: Jaccard 0.8434 vs 0.8072; chance-corrected stability 0.8904 vs 0.8550.
+At minimum-CV settings, chance-corrected stability is only 0.2873 for lasso and 0.2955 for elastic net, despite high raw overlap.
+There is no consistent observed stability advantage for elastic net. Do not claim superiority from these results.
+Elastic net satisfies the 0.01 tolerance against lasso within both prespecified settings. The minimum-setting difference is slightly positive, not an improvement.
+Sparsity has a measurable prediction cost: final MAE increases by 0.02732 for lasso and 0.02075 for elastic net relative to their own minimum-CV variants. Both costs exceed 0.01.
+In simulation, 1-SE improves support-recovery precision, while stronger correlated distractors lower precision. Recall stays high under this particular signal/noise design.
+At rho=0.9, lasso 1-SE precision/recall are 0.3185/0.9800; elastic net 1-SE values are 0.2680/0.9867. A broader claim needs additional preplanned simulation conditions.
+Fixed-penalty refit stability was studied on the original 483-day training period; final predictions use models refitted on all 579 development days.
+Numerical reruns of the same frozen experiment for reproducibility are distinct from retuning after observing final outcomes. The lock prevents accidental final-score searches.

@@ -1,0 +1,12 @@
+{
+  "refits_shape": [
+    200,
+    4,
+    44
+  ],
+  "original_lasso_refits_max_abs_difference": 4.4297898682543746e-14,
+  "original_checkpoint_reproduced": true,
+  "sparser_settings_verified": true,
+  "simulation_rows": 360,
+  "final_holdout_unscored_at_validation": true
+}

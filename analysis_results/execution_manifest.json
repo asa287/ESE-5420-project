@@ -1,0 +1,13 @@
+{
+  "original_repository_commit": "54d7df5d97587990fcda28ceee377b3176d16ab9",
+  "frozen_protocol_hash_verified": true,
+  "final_scoring_guard_verified": true,
+  "final_scores_match_loss_differences": true,
+  "scientific_code_unchanged_since_protocol_freeze": true,
+  "plot_changes_only": "Corrected common feature order and source credit before final scoring. No scientific rules changed.",
+  "current_script_sha256": "d4f7de5761d13350da7705bfe1c3cb42de25b08f4fc7f90ea59b8daa7a777e5d",
+  "training_refits": 800,
+  "simulation_independent_datasets": 90,
+  "simulation_evaluations": 360,
+  "final_holdout_scoring_runs": 1
+}

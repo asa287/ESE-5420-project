@@ -1,0 +1,125 @@
+{
+  "frozen_at_utc": "2026-11-29T02:17:13.172615+00:00",
+  "code_sha256_at_freeze": "e7c39b80674d9c997dda428332361235b938b6decec1336273f6eeb67e401ccc",
+  "design": {
+    "version": 1,
+    "seed": 542,
+    "training_resample_seed": 543,
+    "checkpoint_bootstrap_seed": 542,
+    "final_bootstrap_seed": 544,
+    "n_refits_per_setting": 200,
+    "evaluation_draws": 2000,
+    "block_days": 7,
+    "noninferiority_margin_log_mae": 0.01,
+    "margin_rationale": "0.01 absolute log-MAE, about 1.7% of the prior 0.5955 checkpoint MAE; fixed before final scoring. A design choice, not elicited deployment costs.",
+    "primary_contrasts": [
+      "elastic_net_min - lasso_min",
+      "elastic_net_1se - lasso_1se"
+    ],
+    "decision": "For each predeclared contrast, upper endpoint of paired two-sided 95% percentile interval < 0.01 supports the stated one-sided tolerance criterion. This is not symmetric equivalence. No selection of a winning contrast after scoring.",
+    "lasso_alpha_grid": [
+      0.0001,
+      0.0001623776739188721,
+      0.00026366508987303583,
+      0.00042813323987193956,
+      0.0006951927961775605,
+      0.0011288378916846883,
+      0.0018329807108324356,
+      0.002976351441631319,
+      0.004832930238571752,
+      0.007847599703514606,
+      0.012742749857031334,
+      0.0206913808111479,
+      0.03359818286283781,
+      0.05455594781168514,
+      0.08858667904100823,
+      0.14384498882876628,
+      0.23357214690901212,
+      0.3792690190732246,
+      0.615848211066026,
+      1.0
+    ],
+    "elastic_net_alpha_grid": [
+      0.0001,
+      0.0001623776739188721,
+      0.00026366508987303583,
+      0.00042813323987193956,
+      0.0006951927961775605,
+      0.0011288378916846883,
+      0.0018329807108324356,
+      0.002976351441631319,
+      0.004832930238571752,
+      0.007847599703514606,
+      0.012742749857031334,
+      0.0206913808111479,
+      0.03359818286283781,
+      0.05455594781168514,
+      0.08858667904100823,
+      0.14384498882876628,
+      0.23357214690901212,
+      0.3792690190732246,
+      0.615848211066026,
+      1.0
+    ],
+    "elastic_net_mixes": [
+      0.2,
+      0.5,
+      0.8,
+      0.95
+    ],
+    "tuning_budget": "20 lasso configurations and 80 elastic-net configurations, 5 folds each. Expanded EN grid is disclosed, not an equal-search-budget claim.",
+    "one_se_rule": "Best mean fold MAE + sample SD of that candidate's five fold MAEs / sqrt(5). Choose largest eligible alpha; for EN hold the minimum-MAE candidate's mixing ratio fixed. Correlated temporal folds make this a heuristic, not an inferential confidence bound.",
+    "coeff_threshold": 1e-08,
+    "selection": "Native nonzero support, never top-k. Report list sizes, Jaccard distribution and chance-corrected stability. Empty/empty Jaccard is undefined, not 1.",
+    "split": "First 483 observed days tuning/refits; next 96 checkpoint; final 145 holdout. Final selected models refit on all 579 development days.",
+    "simulation": {
+      "datasets_per_rho": 30,
+      "rhos": [
+        0.0,
+        0.5,
+        0.9
+      ],
+      "n_train": 500,
+      "n_test": 2000,
+      "p": 44,
+      "active": [
+        0,
+        8,
+        16,
+        24,
+        32
+      ],
+      "beta": [
+        2,
+        -1.5,
+        1,
+        -1,
+        0.5
+      ],
+      "noise_sd": 1,
+      "alpha_grid": [
+        0.001,
+        0.001873817422860383,
+        0.003511191734215131,
+        0.006579332246575682,
+        0.012328467394420659,
+        0.02310129700083159,
+        0.04328761281083057,
+        0.08111308307896868,
+        0.1519911082952933,
+        0.2848035868435799,
+        0.5336699231206307,
+        1.0
+      ],
+      "mixes": [
+        0.2,
+        0.5,
+        0.8,
+        0.95
+      ],
+      "seed_base": 10542,
+      "cv": "5 shuffled folds for independent simulated rows, same folds for both methods; each independent dataset retuned. No simulated time series."
+    },
+    "limitations": "Fixed-penalty refits condition on tuning. Block bootstrap does not model all future drift. Selection stability is not causality. Final CIs condition on fitted models."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "scores": {
+    "training_mean": {
+      "mae": 0.6984029598467401,
+      "mae_ci95": [
+        0.6790020966508625,
+        0.7215151779231389
+      ],
+      "rmse": 0.9129769651868465
+    },
+    "training_median": {
+      "mae": 0.656893482586181,
+      "mae_ci95": [
+        0.6388025560817402,
+        0.6789865391461781
+      ],
+      "rmse": 0.9119663739344148
+    },
+    "lasso_min": {
+      "mae": 0.6357926364454626,
+      "mae_ci95": [
+        0.6182361173808826,
+        0.6570114971299916
+      ],
+      "rmse": 0.8617749499967097
+    },
+    "lasso_1se": {
+      "mae": 0.6631133146673409,
+      "mae_ci95": [
+        0.6442846847913637,
+        0.6857302448871572
+      ],
+      "rmse": 0.8849537033949747
+    },
+    "elastic_net_min": {
+      "mae": 0.6358999406848941,
+      "mae_ci95": [
+        0.6182994094866656,
+        0.6571253775983575
+      ],
+      "rmse": 0.8618331985599819
+    },
+    "elastic_net_1se": {
+      "mae": 0.6566489087058559,
+      "mae_ci95": [
+        0.6380151852124337,
+        0.6789492593273424
+      ],
+      "rmse": 0.8803034942221513
+    }
+  },
+  "contrasts": {
+    "elastic_net_min - lasso_min": {
+      "difference": 0.00010730423943174421,
+      "ci95": [
+        6.764669377037624e-05,
+        0.00015645262132575873
+      ],
+      "margin": 0.01,
+      "upper_below_margin": true,
+      "lower_above_margin": false
+    },
+    "elastic_net_1se - lasso_1se": {
+      "difference": -0.006464405961485107,
+      "ci95": [
+        -0.007188571616069428,
+        -0.005862119908248593
+      ],
+      "margin": 0.01,
+      "upper_below_margin": true,
+      "lower_above_margin": false
+    },
+    "lasso_1se - lasso_min": {
+      "difference": 0.0273206782218785,
+      "ci95": [
+        0.02287251023083104,
+        0.03216537125453477
+      ],
+      "margin": 0.01,
+      "upper_below_margin": false,
+      "lower_above_margin": true
+    },
+    "elastic_net_1se - elastic_net_min": {
+      "difference": 0.02074896802096165,
+      "ci95": [
+        0.016786717775904323,
+        0.024913892622813006
+      ],
+      "margin": 0.01,
+      "upper_below_margin": false,
+      "lower_above_margin": true
+    },
+    "lasso_min - training_mean": {
+      "difference": -0.06261032340127766,
+      "ci95": [
+        -0.06938598491953142,
+        -0.05667084963875011
+      ],
+      "margin": 0.01,
+      "upper_below_margin": true,
+      "lower_above_margin": false
+    },
+    "lasso_min - training_median": {
+      "difference": -0.021100846140718575,
+      "ci95": [
+        -0.02869244288241623,
+        -0.013266926817520173
+      ],
+      "margin": 0.01,
+      "upper_below_margin": true,
+      "lower_above_margin": false
+    }
+  },
+  "n": 9112,
+  "scale": "natural log(1 + shares)",
+  "scored_once": true,
+  "model_parameters": {
+    "lasso_min": {
+      "method": "lasso",
+      "rule": "min",
+      "alpha": 0.0006951927961775605,
+      "l1_ratio": 1.0,
+      "cv_mae": 0.6987413023484184,
+      "cv_mean_selected": 39.4,
+      "one_se_cutoff": 0.7222579501076621,
+      "one_se_heuristic": 0.02351664775924376,
+      "fit_selected": 38
+    },
+    "lasso_1se": {
+      "method": "lasso",
+      "rule": "1se",
+      "alpha": 0.05455594781168514,
+      "l1_ratio": 1.0,
+      "cv_mae": 0.718272280681653,
+      "cv_mean_selected": 8.2,
+      "one_se_cutoff": 0.7222579501076621,
+      "one_se_heuristic": 0.02351664775924376,
+      "fit_selected": 8
+    },
+    "elastic_net_min": {
+      "method": "elastic_net",
+      "rule": "min",
+      "alpha": 0.0011288378916846883,
+      "l1_ratio": 0.8,
+      "cv_mae": 0.6987406215968786,
+      "cv_mean_selected": 38.6,
+      "one_se_cutoff": 0.7222660354921413,
+      "one_se_heuristic": 0.02352541389526272,
+      "fit_selected": 38
+    },
+    "elastic_net_1se": {
+      "method": "elastic_net",
+      "rule": "1se",
+      "alpha": 0.05455594781168514,
+      "l1_ratio": 0.8,
+      "cv_mae": 0.7144712351323589,
+      "cv_mean_selected": 8.6,
+      "one_se_cutoff": 0.7222660354921413,
+      "one_se_heuristic": 0.02352541389526272,
+      "fit_selected": 10
+    }
+  },
+  "frozen_protocol_sha256": "10e326f2d98f758743dab31db162cc6367b55161271014a40484f566e531a148",
+  "final_model_selected_counts": {
+    "lasso_min": 38,
+    "lasso_1se": 9,
+    "elastic_net_min": 37,
+    "elastic_net_1se": 11
+  }
+}

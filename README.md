@@ -1,5 +1,18 @@
 # ESE 542 baseline checkpoint
 
+## Updated analysis after draft feedback
+
+See [ANALYSIS_README.txt](ANALYSIS_README.txt) and
+[`run_feedback_analysis.py`](run_feedback_analysis.py). Updated experiments and
+figures are saved separately in `analysis_results/`. They add the training median,
+1-SE models, 200 paired refits per setting and known-truth simulation. The new
+error-tolerance margin is **0.01 log-MAE**, fixed before final evaluation.
+The files below retain the original checkpoint for historical reproducibility.
+
+The executed [feedback_analysis.ipynb](feedback_analysis.ipynb) displays the new
+results and figures. The final holdout has now been scored once and is locked;
+read `analysis_results/final_holdout_results.json` without rerunning selection.
+
 The submission files are [`baseline.txt`](baseline.txt) and optional
 [`baseline.png`](baseline.png). Before submitting, confirm and replace the Canvas
 group-number placeholder. The Code URL points to [`baseline.ipynb`](baseline.ipynb)
@@ -52,10 +65,11 @@ checksum, environment versions, splits, scores, and pilot list sizes.
 
 Five temporal folds replace three. Add the training-mean comparator and the 20-refit
 selection pilot. Reserve a checkpoint holdout to avoid scoring the final test prematurely.
-For the future elastic-net versus lasso comparison, define delta as elastic-net minus
-lasso test MAE. An interval entirely at or below zero supports no increase; an interval
-including both signs is inconclusive rather than evidence of equivalence. Report the
-paired seven-day block-bootstrap 95% interval after all models and rules are frozen.
+The original checkpoint used a zero-margin comparison rule. Draft feedback replaces
+that rule in the updated analysis: compare elastic-net minus lasso MAE against a
+prespecified tolerance of 0.01 log-MAE. An upper confidence endpoint below 0.01
+supports that one-sided tolerance criterion, not symmetric equivalence. Report both
+predeclared paired seven-day block-bootstrap intervals after freezing all choices.
 Also add the suggested known-truth simulation, correlated predictor copies and
 precision/recall, and scale selection refits to 200 before the early draft if feasible.
 Compare Jaccard overlap at matched list sizes; omit forests first if time is limited.
