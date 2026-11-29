@@ -1,4 +1,36 @@
-# ESE 542 baseline checkpoint
+# Are News Popularity Predictors Stable Across Resampled Training Data?
+
+## Completed paper and analysis
+
+- [English NeurIPS-style paper](paper/main.pdf), with [LaTeX source](paper/main.tex).
+- [Executed project overview](completed_project.ipynb).
+- [Completion and reproduction guide](COMPLETION_README.txt).
+- [Submitted proposal](proposal.txt), preserved with its original wording.
+- Primary results: [analysis_results/](analysis_results/); explicitly exploratory
+  supplements: [completion_results/](completion_results/).
+
+The original final holdout was evaluated **once** and remains locked. Both
+elastic-net-minus-lasso contrasts pass the frozen 0.01 log-MAE tolerance, but
+elastic net does **not** consistently improve native-support stability. The
+sparser settings increase MAE relative to their own minimum-error models.
+
+The completed primary study includes 800 fitted training-block resamples and
+90 independent simulation datasets. Subsequent supplements add training-only
+correlation groups, size-aware null comparisons, separately labeled fixed-k
+coefficient rankings, and a 20-setting forest benchmark evaluated only on the
+development checkpoint. The forest-resampling fallback in the proposal is used.
+The paper records all design changes, uncertainty limits, references, source
+license, and AI assistance. It does not claim undocumented human verification.
+
+Run the overview notebook from the repository root using Python 3.12 and
+`analysis_requirements.txt`. It reuses saved experiments and never reruns final
+scoring. See the completion guide before reproducing expensive stages.
+
+## Historical baseline checkpoint
+
+The sections below document the earlier baseline and feedback update. They are
+retained for reproducibility; earlier future-tense plans are superseded by the
+completed study above.
 
 ## Updated analysis after draft feedback
 

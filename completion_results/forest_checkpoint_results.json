@@ -1,0 +1,49 @@
+{
+  "status": "Exploratory supplement specified after the original final-test release. No new final-test evaluation or tuning.",
+  "n_training": 24635,
+  "n_checkpoint": 5897,
+  "chosen_depth": 20,
+  "chosen_min_samples_leaf": 20,
+  "cv_mae": 0.6936585466922889,
+  "scores": {
+    "random_forest": {
+      "mae": 0.6007976071356212,
+      "ci95": [
+        0.5824382643734853,
+        0.6109292926351824
+      ]
+    },
+    "training_median": {
+      "mae": 0.631283579691958,
+      "ci95": [
+        0.6123974873699388,
+        0.64419341536455
+      ]
+    },
+    "lasso_min": {
+      "mae": 0.5954707969918832,
+      "ci95": [
+        0.5761560625558514,
+        0.6066468623216563
+      ]
+    }
+  },
+  "paired_contrasts": {
+    "random_forest - training_median": {
+      "difference": -0.030485972556336904,
+      "ci95": [
+        -0.03813998667306656,
+        -0.02446064052664307
+      ]
+    },
+    "random_forest - lasso_min": {
+      "difference": 0.005326810143738028,
+      "ci95": [
+        0.000907315914894985,
+        0.009475559934035144
+      ]
+    }
+  },
+  "final_holdout_scored": false,
+  "training_ranking_stability_claim": false
+}

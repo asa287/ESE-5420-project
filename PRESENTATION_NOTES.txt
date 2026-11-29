@@ -1,0 +1,50 @@
+Suggested four-minute English presentation outline
+=================================================
+This is a speaking aid, not a recorded submission. Check the course's final
+video instructions for the actual duration and format before recording.
+
+Samantha: question and data (about 60 seconds)
+Our question is whether elastic net can select more reproducible predictors
+than lasso while preserving prediction error. We use the UCI Online News
+Popularity dataset: 39,644 articles and 44 eligible inputs after exclusions.
+The target is log of one plus the share count. We keep the chronology and
+whole publication days together. The final 145 observed days are the test
+period; all tuning and initial resampling use earlier data. Selected inputs
+are predictive associations, not causal explanations of article success.
+
+Crystal: methods and the instructor's key correction (about 70 seconds)
+Both methods use fold-local imputation and scaling and five expanding-window
+validation folds. The first tuned lasso was dense: almost every input was
+selected. A dense model can look stable simply because it excludes little.
+We therefore compare both the minimum-error penalty and a sparser 1-SE rule.
+The rule is a heuristic because temporal folds are dependent. Hyperparameters
+are fixed before 200 paired seven-day training-block refits per setting.
+Show Figure 1: both methods are displayed side by side. Sparse lasso selects
+8.5 inputs on average, elastic net 10.35. Their native-support Jaccard
+overlaps are 0.843 and 0.807. Chance-corrected stability gives the same sparse
+ordering. Fixed top-k rankings answer a separate question.
+
+Linglan: prediction, simulation, and interpretation (about 90 seconds)
+Show Figure 2 and Table 3. Final minimum-setting MAEs are approximately
+0.6358 and 0.6359. At the sparse settings they are 0.6631 and 0.6566.
+Both elastic-net-minus-lasso upper confidence endpoints pass our prespecified
+0.01 log-MAE tolerance. However, sparsity itself costs about 0.0273 for lasso
+and 0.0207 for elastic net relative to their own minimum-error models.
+We evaluated the final holdout once and used paired seven-day bootstrap
+intervals. They condition on the fitted models, not all future uncertainty.
+
+Show Figure 3. With known signals and correlated distractors, precision
+declines as correlation increases even though recall remains high. This
+explains why a reproducible article feature list is not automatically true.
+Exploratory correlation groups do not reverse the sparse native-support
+ordering. A separately tuned forest is evaluated only on the development
+checkpoint, where it is slightly worse than lasso. We use the proposal's
+fallback and make no forest bootstrap-stability or final-test claim.
+
+Closing (about 20 seconds)
+Elastic net keeps prediction error comparable to lasso under our chosen
+tolerance, but does not consistently improve support stability. Our results
+show a tradeoff between sparsity, reproducibility, and prediction. The code,
+saved results, limitations, data attribution, and AI-use disclosure are
+included with the paper. Team members should explain these results in their
+own words after reviewing the analysis.

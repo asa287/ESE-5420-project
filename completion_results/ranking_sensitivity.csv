@@ -1,0 +1,9 @@
+setting,k,mean_ranking_jaccard,interpretation
+lasso_min,5,0.7452686049294088,ranking stability only; not native support
+lasso_min,10,0.8115014466270748,ranking stability only; not native support
+lasso_min,20,0.6972971433360333,ranking stability only; not native support
+lasso_1se,5,0.6241596873255164,ranking stability only; not native support
+elastic_net_min,5,0.7399479540559942,ranking stability only; not native support
+elastic_net_min,10,0.8062428526247623,ranking stability only; not native support
+elastic_net_min,20,0.7076656380139009,ranking stability only; not native support
+elastic_net_1se,5,0.6481849724814549,ranking stability only; not native support

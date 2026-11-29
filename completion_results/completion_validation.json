@@ -1,0 +1,26 @@
+{
+  "original_primary_artifacts_byte_identical_to": "09ea83e",
+  "protected_artifact_sha256": {
+    "run_feedback_analysis.py": "d4f7de5761d13350da7705bfe1c3cb42de25b08f4fc7f90ea59b8daa7a777e5d",
+    "analysis_results/frozen_protocol.json": "10e326f2d98f758743dab31db162cc6367b55161271014a40484f566e531a148",
+    "analysis_results/chosen_parameters.json": "a0ebb8a3f2d33e864c88f76f7974bf0d1e1c5b7e38bdd3f6e2be3c6b7612bcba",
+    "analysis_results/development_results.json": "790cc3a50d130243cf89478dd804d4f2c9de2be7bc2abcc8f2e25a5ffa306078",
+    "analysis_results/final_evaluation_lock.json": "bb8c17e8aab766fb369d7049356c9147a7898ebdc13a0bff34d9cd5b60ff0b45",
+    "analysis_results/final_holdout_results.json": "08de9188727e2a757a8a556bc7a4145ca236bd2cb5a1f604c7cca7c5573d5193",
+    "analysis_results/final_holdout_losses.npz": "bdbcdb618d9acfd3b97aac71ce601f8eca9d297b11d5745e43a097754ebe89ad",
+    "analysis_results/simulation_replicates.csv": "22fc51e3d36e72ab517073ccc90485407ed348628f8d862ef856835d760dc007"
+  },
+  "final_holdout_rescored": false,
+  "primary_refits": 800,
+  "forest_tuning_settings": 20,
+  "forest_loss_rows": 5897,
+  "correlation_groups": 40,
+  "group_partition_and_frequency_checks": "passed",
+  "executed_overview_code_cells": 4,
+  "notebook_cell_errors": 0,
+  "paper_total_pages": 7,
+  "paper_main_text_pages": 6,
+  "paper_acknowledgements_and_references_page": 7,
+  "latex_compiled_successfully": true,
+  "rendered_pages_visually_reviewed": 7
+}

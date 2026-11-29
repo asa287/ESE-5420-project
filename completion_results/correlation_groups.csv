@@ -1,0 +1,41 @@
+group,size,members
+1,1,weekday_is_tuesday
+2,1,weekday_is_wednesday
+3,1,weekday_is_thursday
+4,1,weekday_is_monday
+5,1,weekday_is_friday
+6,1,weekday_is_saturday
+7,1,min_positive_polarity
+8,1,max_negative_polarity
+9,2,n_tokens_content; n_non_stop_words
+10,2,n_unique_tokens; n_non_stop_unique_tokens
+11,1,num_imgs
+12,1,num_hrefs
+13,1,num_self_hrefs
+14,1,data_channel_is_bus
+15,1,LDA_00
+16,1,data_channel_is_socmed
+17,1,avg_negative_polarity
+18,1,min_negative_polarity
+19,2,rate_positive_words; rate_negative_words
+20,1,global_rate_negative_words
+21,1,data_channel_is_tech
+22,1,LDA_04
+23,1,LDA_03
+24,1,data_channel_is_entertainment
+25,1,num_videos
+26,1,avg_positive_polarity
+27,1,max_positive_polarity
+28,1,data_channel_is_world
+29,1,LDA_02
+30,1,global_sentiment_polarity
+31,1,global_rate_positive_words
+32,1,global_subjectivity
+33,1,num_keywords
+34,1,LDA_01
+35,1,data_channel_is_lifestyle
+36,2,title_subjectivity; abs_title_sentiment_polarity
+37,1,abs_title_subjectivity
+38,1,title_sentiment_polarity
+39,1,n_tokens_title
+40,1,average_token_length

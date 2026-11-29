@@ -1,0 +1,70 @@
+Are News Popularity Predictors Stable Across Resampled Training Data?
+==================================================================
+Group: Deepsick. Members: Samantha, Crystal, Linglan.
+
+Question
+Can elastic net improve feature-selection stability over lasso without
+increasing prediction error for online news popularity?
+
+Completed primary analysis
+The official UCI CSV has 39,644 articles and 58 candidate predictors; we use
+44 eligible inputs and predict natural log(1 + shares). Training/tuning uses
+24,635 earlier articles, checkpoint evaluation 5,897 later articles, and the
+single final holdout 9,112 latest articles. Whole publication days stay
+together. Five expanding-window folds tune lasso and elastic net with
+fold-local imputation and standardization. We compare minimum-CV-MAE and
+sparser 1-SE settings, with fixed settings in 200 paired seven-day training
+block refits (800 fitted models total).
+
+Main findings
+- Dense minimum-error models select about 39/44 inputs. Their raw overlap
+  appears high but chance-corrected stability is only about 0.29.
+- Sparse lasso retains 8.50 inputs on average, versus elastic net's 10.35.
+  Native mean Jaccard is 0.843 versus 0.807; chance-corrected stability is
+  0.890 versus 0.855. These are descriptive refit summaries, not tests based
+  on 19,900 independent pairs.
+- Final minimum-setting MAE: lasso 0.6358 [0.6182, 0.6570], elastic net
+  0.6359 [0.6183, 0.6571]. Sparse-setting MAE: 0.6631 [0.6443, 0.6857]
+  versus 0.6566 [0.6380, 0.6789]. Intervals condition on fitted models.
+- Paired elastic-net-minus-lasso differences: +0.000107
+  [0.000068, 0.000156] at minimum settings; -0.006464
+  [-0.007189, -0.005862] at sparse settings. Both upper endpoints are below
+  the 0.01 absolute log-MAE tolerance fixed before final scoring. This is a
+  one-sided tolerance criterion, not symmetric equivalence.
+- Sparsity increases MAE relative to each method's minimum setting by
+  0.0273 (lasso) and 0.0207 (elastic net). This cost exceeds the tolerance.
+- The final training-mean and median MAEs are 0.6984 and 0.6569. Lasso's
+  improvement over the MAE-appropriate median is modest, about 3.2%.
+- In 90 known-support simulations, correlated distractors lower precision.
+  At rho=0.9 sparse precision is 0.319/0.268 and recall 0.980/0.987 for
+  lasso/elastic net. High recall does not imply a correct selected list.
+
+Exploratory additions after final release
+Training-only correlation clustering produces 40 groups from 44 inputs.
+Size-preserving null comparisons do not reverse the sparse native-support
+ordering. Matched-k coefficient rankings are supplied as a separate
+estimand; sparse top-five overlap is 0.624 versus 0.648, illustrating why
+ranking stability must not be relabeled as support stability.
+
+A 20-setting, five-fold forest benchmark achieves checkpoint MAE 0.6008
+[0.5824, 0.6109], versus lasso's 0.5955. Its paired excess MAE is 0.0053
+[0.0009, 0.0095]. Forest permutation importance uses checkpoint data excluded
+from fitting. The proposal's fallback is used: no forest bootstrap-stability
+or final-test claim. All exploratory results are separate from the original
+frozen protocol and cannot revise final-test choices.
+
+Conclusion
+Elastic net preserves prediction error within the stated tolerance against
+lasso but does not consistently improve native feature-selection stability.
+Stable associations are not causal effects or proof of true feature recovery.
+
+Artifacts and checks
+paper/main.pdf: six pages of main text, plus acknowledgements/references.
+completed_project.ipynb: executed English overview; four code cells, no errors.
+COMPLETION_README.txt: reproduction, design changes, and scope.
+completion_results/completion_validation.json: original primary artifacts
+are byte-identical to commit 09ea83e; the final holdout was not rescored.
+Source/license and AI assistance are disclosed in the paper.
+
+Code: https://github.com/asa287/ESE-5420-project
+Data: https://doi.org/10.24432/C5NS3V (CC BY 4.0).

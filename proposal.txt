@@ -1,0 +1,43 @@
+# Are News Popularity Predictors Stable Across Resampled Training Data?
+
+## Group
+Deepsick
+Open: We do not know our group number?
+
+## Topic
+25, adapted to online news popularity and temporal resampling.
+
+## Question
+Can elastic net improve feature-selection stability over lasso without increasing prediction error for online news popularity?
+
+## Why it matters
+Analysts may use selected article characteristics to explain predicted popularity. If similar predictions arise from different feature lists, those explanations may be unreliable. We will assess whether regularization and correlated feature groups make these interpretations more reproducible.
+
+## Data
+https://archive.ics.uci.edu/dataset/332/online+news+popularity
+We downloaded and loaded the UCI CSV: 39,644 articles, 61 columns, 58 candidate predictors, and no missing cells. The target is log(1 + shares). Our primary analysis retains 44 predictors after excluding 12 keyword/reference share-statistic fields with uncertain availability at publication and two redundant weekday encodings. URL is excluded; timedelta is used only to order publication days. Three lexical-ratio fields each contain one out-of-range value, which will be marked missing and imputed within training folds. UCI lists the statistical dataset under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), permitting our analysis and redistribution of derived figures with attribution, a license link, and disclosure of changes. We will cite the dataset and document preprocessing. The inputs describe public articles, not identifiable individuals. We will publish aggregate results only and will not collect or redistribute original article text or URLs.
+
+
+## Baseline
+Lasso regression with training-only standardization and imputation. Choose its penalty using three expanding-window validation folds within the development period, minimizing MAE on log(1 + shares). All learned preprocessing stays inside the folds.
+
+## Comparison
+Elastic net and random forest regression, using the same eligible predictors and validation folds. Give each method 20 prespecified tuning trials. For elastic net, tune penalty strength and the L1/L2 mixture; for forests, tune depth and minimum leaf size. Forest feature rankings use permutation importance on validation blocks excluded from the corresponding fit.
+
+## Evaluation
+Reserve the latest 145 observed publication days (9,112 articles) as the final test set; use the earlier 579 days (30,532 articles) for development. Freeze tuning choices before 200 moving-block bootstrap refits using seven-day blocks. Record nonzero coefficients for the sparse models and top-k forest importance lists, comparing stability at matched selection sizes and reporting list sizes. Measure selection frequency and Jaccard overlap. Compare individual-feature stability with correlation groups defined using development data only, accounting for group size. After all choices are frozen, report test MAE and RMSE on the log scale, with paired 95% intervals for error differences from seven-day block resampling. Report stability distributions across refits rather than treating pairwise overlaps as independent observations.
+
+## Key figure
+A two-panel figure with method on each horizontal axis: the left panel shows matched-size Jaccard-overlap distributions, and the right shows final test MAE with 95% block-bootstrap intervals. It tests whether greater selection stability accompanies comparable predictive error.
+
+## Risks and fallback
+Correlated predictors, temporal drift, unequal exposure time for shares, and importance-ranking noise may limit interpretation. Stable selection does not establish causation or a true feature list. If forest resampling is too costly, focus on lasso versus elastic net, retaining the stability and prediction comparison.
+
+## Who does what
+Samantha: data audit, preprocessing, and correlation analysis.
+I-Hsuan (Crystal): lasso and elastic-net fitting and tuning.
+Linglan: random forests, resampling, and evaluation.
+All members: interpretation, reproducibility checks, paper, and video.
+
+## AI plan
+Use Codex/ChatGPT for planning, code assistance, debugging. Verify references and code, rerun experiments ourselves, keep a usage log, and disclose AI use in the acknowledgements.

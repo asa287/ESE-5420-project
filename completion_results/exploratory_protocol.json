@@ -1,0 +1,31 @@
+{
+  "specified_at_utc": "2026-11-29T22:48:46.649147+00:00",
+  "design": {
+    "status": "Exploratory supplement specified after the original final-test release. No new final-test evaluation or tuning.",
+    "rf_depths": [
+      3,
+      5,
+      8,
+      12,
+      20
+    ],
+    "rf_min_samples_leaf": [
+      5,
+      20,
+      50,
+      100
+    ],
+    "rf_trees": 80,
+    "rf_max_features": 0.7,
+    "rf_seed": 30542,
+    "rf_cv": "20 settings, original five expanding-window whole-day training folds; select minimum equal-fold mean MAE.",
+    "rf_importance": "5 checkpoint permutations per feature, fixed fitted forest, seed 30543. Importance is an exploratory ranking, not native variable selection or a causal effect.",
+    "forest_resampling_scope": "Use the proposal's fallback: the 200-refit support comparison remains lasso versus elastic net. No forest support-stability or final-test claim.",
+    "groups": "Complete linkage on 1 - abs(Spearman correlation), cut at 0.2, first 483 days only; constant-column off-diagonal correlations set to 0. Every within-group pair has abs correlation >= 0.8.",
+    "group_support": "Group selected if any member selected in an existing native support; no refitting or feature transformation.",
+    "group_size_null": "For each refit keep its exact number k of selected features. Under a uniform k-subset null, group inclusion probability is 1 - C(44-s,k)/C(44,k), where s is group size. Also estimate mean group Jaccard from 100 null ensembles; descriptive, not an inferential CI.",
+    "null_seed": 30544,
+    "ranking_sensitivity": "Fixed-k absolute-coefficient rankings: k=5,10,20 for dense minimum models; k=5 for sparse 1-SE models. All chosen coefficients must be nonzero. This measures ranking stability, not native-support stability.",
+    "checkpoint_interval": "2,000 seven-calendar-day paired moving-block bootstrap draws, seed 542, conditional on fitted models."
+  }
+}
