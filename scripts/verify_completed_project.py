@@ -3,10 +3,13 @@ import hashlib
 import json
 import subprocess
 from pathlib import Path
+import sys
 
 import nbformat
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run_feedback_analysis as b
 
@@ -53,7 +56,7 @@ for _, group in groups.iterrows():
         actual = frequencies[(frequencies.setting == key) & (frequencies.group == group.group)].selection_frequency.iloc[0]
         assert np.isclose(actual, expected)
 
-notebook = nbformat.read(root / "completed_project.ipynb", as_version=4)
+notebook = nbformat.read(root / "notebooks" / "completed_project.ipynb", as_version=4)
 cells = [c for c in notebook.cells if c.cell_type == "code"]
 assert len(cells) == 4 and all(c.execution_count is not None for c in cells)
 assert not [o for c in cells for o in c.outputs if o.output_type == "error"]

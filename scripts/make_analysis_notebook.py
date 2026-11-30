@@ -2,7 +2,7 @@
 from pathlib import Path
 import nbformat as nbf
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 nb = nbf.v4.new_notebook()
 nb.metadata.kernelspec = {"display_name": "Python 3", "language": "python", "name": "python3"}
 nb.cells = [
@@ -13,19 +13,24 @@ The minimum-CV and 1-SE variants of lasso and elastic net each have 200 paired
 training refits. The simulation has 30 independent datasets at each of three
 correlations. Original baseline files are preserved.
 
-Install `analysis_requirements.txt` and keep this notebook beside the script.
+Install [the analysis requirements](../analysis_requirements.txt) and open this notebook from the repository root or notebooks folder.
 The delivered results include the one-shot final evaluation. Do not retune or
 rescore that holdout. Missing development/simulation outputs can be generated
 below; final evaluation always requires the separate explicit CLI flag documented
-in `ANALYSIS_README.txt`."""),
+in [the analysis guide](../ANALYSIS_README.txt)."""),
     nbf.v4.new_code_cell("""from pathlib import Path
 import json
+import sys
 import pandas as pd
 from IPython.display import display, Image
 from threadpoolctl import threadpool_limits
-import run_feedback_analysis as study
+ROOT = Path.cwd()
+if ROOT.name == 'notebooks':
+    ROOT = ROOT.parent
+assert (ROOT / 'run_feedback_analysis.py').is_file()
+sys.path.insert(0, str(ROOT))
 
-ROOT = Path(study.__file__).resolve().parent
+import run_feedback_analysis as study
 OUT = ROOT / 'analysis_results'
 study.protocol()
 with threadpool_limits(limits=1):
@@ -102,5 +107,5 @@ https://jmlr.org/papers/v18/17-514.html
 AI use: Codex implemented and ran the update. Team members should review the code
 and outputs before stating independent verification."""),
 ]
-nbf.write(nb, ROOT / "feedback_analysis.ipynb")
-print(ROOT / "feedback_analysis.ipynb")
+nbf.write(nb, ROOT / "notebooks" / "feedback_analysis.ipynb")
+print(ROOT / "notebooks" / "feedback_analysis.ipynb")

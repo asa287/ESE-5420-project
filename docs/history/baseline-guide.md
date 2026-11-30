@@ -13,7 +13,7 @@ figures are saved separately in `analysis_results/`. They add the training media
 error-tolerance margin is **0.01 log-MAE**, fixed before final evaluation.
 The files below retain the original checkpoint for historical reproducibility.
 
-The executed [feedback_analysis.ipynb](../../feedback_analysis.ipynb) displays the new
+The executed [feedback_analysis.ipynb](../../notebooks/feedback_analysis.ipynb) displays the new
 results and figures. The final holdout has now been scored once and is locked;
 read `analysis_results/final_holdout_results.json` without rerunning selection.
 

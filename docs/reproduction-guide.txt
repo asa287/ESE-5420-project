@@ -1,7 +1,7 @@
 PROJECT COMPLETION: PROPOSAL AND INSTRUCTOR FEEDBACK
 ==================================================
 
-Read paper/main.pdf for the English paper and completed_project.ipynb for an
+Read paper/main.pdf for the English paper and notebooks/completed_project.ipynb for an
 executed overview. Original results remain in analysis_results/. The newly run
 exploratory analyses are separate in completion_results/.
 
@@ -58,7 +58,7 @@ in analysis_results/environment_lock.txt. From the repository root:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_feedback_analysis.py --stage development
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_feedback_analysis.py --stage simulation
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_proposal_completion.py all
-    .venv/bin/python make_final_assets.py
+    .venv/bin/python scripts/make_final_assets.py
 
 Completed original stages reuse saved results. Forest tuning also reuses
 saved results; to reproduce its expensive fits, in a copy remove only
@@ -93,7 +93,7 @@ Appendix A. Author contributions reflect the team's confirmed roles.
 
 To update only the paper tables and additional uncertainty summaries:
 
-    python make_final_assets.py --tables-only
+    python scripts/make_final_assets.py --tables-only
 
 This uses saved arrays. Phi intervals resample the 200 paired refit rows and
 quantify finite-refit Monte Carlo uncertainty conditional on the original

@@ -2,7 +2,7 @@
 from pathlib import Path
 import nbformat as nbf
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 nb = nbf.v4.new_notebook()
 md = nbf.v4.new_markdown_cell
 code = nbf.v4.new_code_cell
@@ -10,10 +10,10 @@ nb.cells = [
 md("""# Are News Popularity Predictors Stable Across Resampled Training Data?
 
 Completed analysis overview, including the submitted proposal and instructor feedback.
-Run from the repository root with the pinned analysis environment. Original tuning,
+Use the pinned analysis environment and open this notebook from the repository root or notebooks folder. Original tuning,
 800 paired fits, 90 simulation datasets, and final scoring are saved and audited.
 **The final holdout was released once and is not scored by this notebook.**
-Read [the reproduction guide](docs/reproduction-guide.txt) for exact reproduction and scope changes. New forest,
+Read [the reproduction guide](../docs/reproduction-guide.txt) for exact reproduction and scope changes. New forest,
 correlation-group, and ranking analyses are explicitly post-release exploration.
 """),
 code("""from pathlib import Path
@@ -21,6 +21,8 @@ import json, sys, subprocess
 import pandas as pd
 from IPython.display import display, Image
 root = Path.cwd()
+if root.name == 'notebooks':
+    root = root.parent
 assert (root / 'analysis_results/final_evaluation_lock.json').exists()
 display(pd.read_csv(root / 'analysis_results/results_table.csv'))
 print('Final evaluation audit:')
@@ -77,5 +79,5 @@ appear in `paper/main.pdf`. Human independent reruns have not been claimed.
 ]
 nb.metadata = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                "language_info": {"name": "python", "version": "3.12"}}
-nbf.write(nb, root / "completed_project.ipynb")
-print("Wrote completed_project.ipynb")
+nbf.write(nb, root / "notebooks" / "completed_project.ipynb")
+print("Wrote notebooks/completed_project.ipynb")
