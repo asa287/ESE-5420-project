@@ -1,7 +1,8 @@
 TEACHER-FEEDBACK EXPERIMENTS
 
 Use Python 3.12. Install analysis_requirements.txt in an isolated environment.
-The original run_baseline.py, baseline.ipynb and old checkpoint files are preserved.
+The original checkpoint is documented in docs/history/baseline-guide.md, with
+baseline.ipynb at the repository root and the runner in scripts/run_baseline.py.
 New results live in analysis_results/. Do not mix old and new protocols.
 
 Reproduce on a NEW copy without pre-existing analysis_results:

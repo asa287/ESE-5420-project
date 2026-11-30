@@ -1,6 +1,6 @@
 """Reproducible ESE 542 checkpoint. Final 145 observed days are never scored.
 
-Run: python run_baseline.py (downloads the official UCI ZIP if absent).
+Run: python scripts/run_baseline.py (downloads the official UCI ZIP if absent).
 """
 from pathlib import Path
 import hashlib
@@ -23,7 +23,8 @@ from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "baseline_results"
 SEED = 542
 ALPHAS = np.logspace(-4, 0, 20)
 RATIOS = ['n_unique_tokens', 'n_non_stop_words', 'n_non_stop_unique_tokens']
@@ -52,6 +53,7 @@ def blocks(day, rng):
 
 
 def main():
+    OUTPUT.mkdir(exist_ok=True)
     (ROOT / 'data').mkdir(exist_ok=True)
     archive = ROOT / 'data/online_news_popularity.zip'
     if not archive.exists():
@@ -105,7 +107,7 @@ def main():
                   future_comparison='elastic-net minus lasso MAE; report paired 95% interval; '
                   'upper bound <= 0 supports no increase; interval including zero is inconclusive')
     # Persist the protocol before inspecting tuning or checkpoint scores.
-    (ROOT / 'protocol.json').write_text(json.dumps(config, indent=2) + '\n')
+    (OUTPUT / 'protocol.json').write_text(json.dumps(config, indent=2) + '\n')
     search = GridSearchCV(pipeline(0.01), {'lasso__alpha': ALPHAS}, cv=splits,
                           scoring='neg_mean_absolute_error', refit=True, n_jobs=1,
                           error_score='raise')
@@ -152,10 +154,10 @@ def main():
                    test_scored=False)
     (ROOT / 'results.json').write_text(json.dumps(results, indent=2) + '\n')
     cv = pd.DataFrame(search.cv_results_)
-    cv.to_csv(ROOT / 'cv_results.csv', index=False)
-    pd.DataFrame(coefficients, columns=features).to_csv(ROOT / 'bootstrap_coefficients.csv', index=False)
+    cv.to_csv(OUTPUT / 'cv_results.csv', index=False)
+    pd.DataFrame(coefficients, columns=features).to_csv(OUTPUT / 'bootstrap_coefficients.csv', index=False)
     pd.DataFrame({'predictor':features, 'selection_frequency':frequency}).to_csv(
-        ROOT / 'selection_frequencies.csv', index=False)
+        OUTPUT / 'selection_frequencies.csv', index=False)
     fig, axes = plt.subplots(1, 2, figsize=(15, 12), gridspec_kw={'width_ratios':[1, 1.6]})
     scores = [errors.mean(), mean_errors.mean()]
     ci = np.array(intervals[:2])
@@ -181,7 +183,7 @@ def main():
              'Intervals reflect checkpoint sampling conditional on the fitted model; '
              'selection frequencies are a 20-refit pilot, not known feature truth.',fontsize=9)
     fig.tight_layout(rect=[0,.09,1,.96])
-    fig.savefig(ROOT / 'baseline.png', dpi=170)
+    fig.savefig(OUTPUT / 'baseline.png', dpi=170)
     plt.close(fig)
     print(json.dumps(results, indent=2), flush=True)
 

@@ -17,8 +17,7 @@ The executed [feedback_analysis.ipynb](../../notebooks/feedback_analysis.ipynb) 
 results and figures. The final holdout has now been scored once and is locked;
 read `analysis_results/final_holdout_results.json` without rerunning selection.
 
-The submission files are [`baseline.txt`](../../baseline.txt) and optional
-[`baseline.png`](../../baseline.png). Before submitting, confirm and replace the Canvas
+The original submission files were [the baseline summary](baseline-submission.txt) and the optional [baseline figure](../../baseline_results/baseline.png). Before submitting, confirm and replace the Canvas
 group-number placeholder. The Code URL points to [`baseline.ipynb`](../../baseline.ipynb)
 in this repository. Only the `.txt` and `.png` go to the assignment upload.
 
@@ -30,8 +29,8 @@ Use Python 3.9 and the pinned requirements:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_baseline.py
+.venv/bin/python -m pip install -r scripts/baseline-requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/run_baseline.py
 ```
 
 Alternatively upload `baseline.ipynb` to Colab and run all cells. It downloads the
@@ -62,7 +61,7 @@ same source as the script; JSON/CSV files expose the exact numeric results.
   true feature recovery. Selection means absolute standardized coefficient > 1e-8.
 
 The initial seed is 542 for evaluation and 543 for training resampling. No seed search.
-`protocol.json` is written before CV and scoring, and `results.json` records the ZIP
+[The baseline protocol](../../baseline_results/protocol.json) is written before CV and scoring, and [the root checkpoint result](../../results.json) records the ZIP
 checksum, environment versions, splits, scores, and pilot list sizes.
 
 ## Feedback incorporated and planned comparison

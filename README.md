@@ -35,4 +35,4 @@ The primary study includes 800 training-block refits and 90 simulated datasets w
 
 - [Submitted proposal](docs/history/proposal.txt)
 - [Feedback-stage analysis guide](ANALYSIS_README.txt), [results summary](docs/history/feedback-results.txt), and [executed notebook](notebooks/feedback_analysis.ipynb)
-- [Original baseline checkpoint and reproduction notes](docs/history/baseline-guide.md)
+- [Original baseline checkpoint and reproduction notes](docs/history/baseline-guide.md) and [baseline figures and results](baseline_results/)
