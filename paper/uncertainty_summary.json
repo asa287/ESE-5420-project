@@ -1,0 +1,115 @@
+{
+  "scope": "Post-release summaries computed only from saved coefficient refits and held-out losses.",
+  "phi_interval": "2,000 paired refit-row bootstrap draws, seed 30545. Finite-refit Monte Carlo uncertainty conditional on the original training dataset and fixed penalties.",
+  "rmse_interval": "2,000 seven-day moving-block draws, seed 544, matching the MAE sampling scheme. Conditional on fitted predictive models.",
+  "input_sha256": {
+    "paired_refits.npz": "571dd149c3c31b11618fd71c6c5945cb7bbaa336b884b0669ab3ad082c08f7b7",
+    "final_holdout_losses.npz": "bdbcdb618d9acfd3b97aac71ce601f8eca9d297b11d5745e43a097754ebe89ad"
+  },
+  "settings": {
+    "lasso_min": {
+      "phi": 0.2873083047153392,
+      "phi_mc_ci95": [
+        0.2748923923585246,
+        0.3077298903006996
+      ],
+      "jaccard_pair_spread95": [
+        0.7674418604651163,
+        0.9523809523809523
+      ]
+    },
+    "lasso_1se": {
+      "phi": 0.8904181220934831,
+      "phi_mc_ci95": [
+        0.8805612510779538,
+        0.9009354171437658
+      ],
+      "jaccard_pair_spread95": [
+        0.6363636363636364,
+        1.0
+      ]
+    },
+    "elastic_net_min": {
+      "phi": 0.2954946159368267,
+      "phi_mc_ci95": [
+        0.2826037369312198,
+        0.31525824183211887
+      ],
+      "jaccard_pair_spread95": [
+        0.75,
+        0.9285714285714286
+      ]
+    },
+    "elastic_net_1se": {
+      "phi": 0.8550237418858204,
+      "phi_mc_ci95": [
+        0.8441691545871691,
+        0.8674752952594582
+      ],
+      "jaccard_pair_spread95": [
+        0.6153846153846154,
+        1.0
+      ]
+    }
+  },
+  "phi_differences": {
+    "min": {
+      "en_minus_lasso": 0.008186311221487497,
+      "mc_ci95": [
+        -0.0009698360753313095,
+        0.01728054052604902
+      ]
+    },
+    "1se": {
+      "en_minus_lasso": -0.03539438020766272,
+      "mc_ci95": [
+        -0.04936840440585444,
+        -0.021249554308418902
+      ]
+    }
+  },
+  "rmse": {
+    "training_mean": {
+      "point": 0.9129769651868465,
+      "ci95": [
+        0.8852842431613722,
+        0.9447143805490956
+      ]
+    },
+    "training_median": {
+      "point": 0.9119663739344148,
+      "ci95": [
+        0.8839857951857827,
+        0.9438965828203597
+      ]
+    },
+    "lasso_min": {
+      "point": 0.8617749499967097,
+      "ci95": [
+        0.8362212584196463,
+        0.8921044182353631
+      ]
+    },
+    "lasso_1se": {
+      "point": 0.8849537033949747,
+      "ci95": [
+        0.8574105586013897,
+        0.9165377521593635
+      ]
+    },
+    "elastic_net_min": {
+      "point": 0.8618331985599819,
+      "ci95": [
+        0.8362943739593631,
+        0.892161216640573
+      ]
+    },
+    "elastic_net_1se": {
+      "point": 0.8803034942221513,
+      "ci95": [
+        0.8528895478557482,
+        0.9117195281171881
+      ]
+    }
+  }
+}

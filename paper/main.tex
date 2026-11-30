@@ -1,22 +1,23 @@
 \documentclass{article}
+\usepackage[T1]{fontenc}
 \usepackage[preprint]{neurips_2026}
 \usepackage{amsmath,booktabs,graphicx}
 \usepackage[hidelinks]{hyperref}
 \title{Are News Popularity Predictors Stable Across Resampled Training Data?}
-\author{Samantha, Crystal, and Linglan\\Deepsick \enspace|\enspace ESE 5420}
+\author{Samantha, Crystal, and Linglan\\Deepsick \enspace|\enspace Group 1026513 \enspace|\enspace ESE 5420}
 \begin{document}
 \maketitle
 \begin{abstract}
-Can elastic net improve feature-selection stability over lasso without increasing prediction error? We study 39,644 online news articles using chronological validation, 200 paired seven-day training-block refits, and a single final holdout. Minimum-validation-error models retain about 39 of 44 inputs, making high raw overlap an incomplete stability measure. A sparser one-standard-error rule reduces mean support sizes to 8.50 for lasso and 10.35 for elastic net. Their mean native-support Jaccard overlaps are 0.843 and 0.807, respectively. Final log-scale mean absolute errors are 0.6358 versus 0.6359 at the minimum-error settings and 0.6631 versus 0.6566 at the sparse settings. Both elastic-net-minus-lasso upper confidence endpoints are below a prespecified 0.01 tolerance, but elastic net does not consistently improve selection stability. A known-support simulation shows that correlated distractors reduce selection precision despite high recall. Predictive similarity therefore does not guarantee reproducible or correct feature explanations.
+Can elastic net improve feature-selection stability over lasso while keeping prediction error within a prespecified tolerance? We study 39,644 online news articles using chronological validation, 200 paired seven-day training-block refits, and a single final holdout. Minimum-validation-error models retain about 39 of 44 inputs, making high raw overlap an incomplete stability measure. A sparser one-standard-error rule reduces mean support sizes to 8.50 for lasso and 10.35 for elastic net. Their mean native-support Jaccard overlaps are 0.843 and 0.807, respectively. Final log-scale mean absolute errors are 0.6358 versus 0.6359 at the minimum-error settings and 0.6631 versus 0.6566 at the sparse settings. Both elastic-net-minus-lasso upper confidence endpoints are below a prespecified 0.01 tolerance, but elastic net does not consistently improve selection stability. A known-support simulation shows that correlated distractors reduce selection precision despite high recall. Predictive similarity therefore does not guarantee reproducible or correct feature explanations.
 \end{abstract}
 
 \section{Introduction and related work}
 News analysts may use the characteristics retained by a popularity model as an explanation of what matters. Similar predictions can arise from different feature lists, particularly when predictors overlap in information. Our question concerns both reproducibility under changes in the training sample and the prediction cost of sparsity. It does not assume that the article dataset has a discoverable true support.
 
-Lasso combines regression and coefficient selection \citep{tibshirani1996}. Elastic net adds a squared penalty, motivating a comparison when predictors are correlated \citep{zou2005}; this motivation is not a guarantee that its selected support is more stable. Nogueira et al.\ \citep{nogueira2018} explain why stability measures should account for selection size and chance agreement. We report both raw Jaccard overlap and a chance-corrected measure. Our descriptive block-refit frequencies are distinct from formal stability selection \citep{meinshausen2010}: we do not claim its false-discovery guarantees.
+Lasso combines regression and coefficient selection \citep{tibshirani1996}. Elastic net adds a squared penalty, motivating a comparison when predictors are correlated \citep{zou2005}; this motivation is not a guarantee that its selected support is more stable. \citet{nogueira2018} explain why stability measures should account for selection size and chance agreement. We report both raw Jaccard overlap and a chance-corrected measure. Our descriptive block-refit frequencies are distinct from formal stability selection \citep{meinshausen2010}: we do not claim its false-discovery guarantees.
 
 \section{Data and chronological partitions}
-The public UCI Online News Popularity dataset \citep{uci} summarizes Mashable articles. The official CSV contains 39,644 rows, 61 columns, and 58 candidate predictors; the catalog's instance count differs. We model $y=\log(1+\mathrm{shares})$, using natural logarithms. Article text and URLs are not redistributed. The statistical dataset is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}; our derived figures credit the source and the analysis changes.
+The public \href{https://archive.ics.uci.edu/dataset/332/online+news+popularity}{UCI Online News Popularity dataset} \citep{uci} summarizes Mashable articles. The official CSV contains 39,644 rows, 61 columns, and 58 candidate predictors; the catalog's instance count differs. We model $y=\log(1+\mathrm{shares})$, using natural logarithms. Article text and URLs are not redistributed. The statistical dataset is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}; our derived figures credit the source and the analysis changes.
 
 We exclude nine keyword and three reference-share statistics with uncertain availability at publication, plus redundant \texttt{is\_weekend} and reference-category \texttt{weekday\_is\_sunday}. URL is excluded and \texttt{timedelta} only orders publication days. The remaining 44 inputs describe structure, topic, sentiment, and weekday. No rows are dropped. A fixed rule marks three lexical ratios outside $[0,1]$ as missing; none occur in development. Every imputer and scaler is fitted within the corresponding training fold or refit.
 
@@ -45,14 +46,14 @@ Lasso sets $r=1$; elastic net tunes $r\in\{0.2,0.5,0.8,0.95\}$. Both use 20 loga
 Let $\bar e_*$ and $s_*$ be the mean and sample standard deviation of the best candidate's five validation MAEs. The sparse rule chooses the largest grid penalty with mean MAE no greater than $\bar e_*+s_*/\sqrt{5}$. For elastic net, the mixing ratio is held at that of its minimum-error candidate. Because temporal folds share training data, this ``1-SE'' rule is a model-selection heuristic, not a confidence statement. Selected $(\alpha,r)$ values are $(0.0006952,1)$ and $(0.054556,1)$ for lasso, and $(0.0011288,0.8)$ and $(0.054556,0.8)$ for elastic net. Minimum validation MAEs are both about 0.6987; sparse validation MAEs are 0.7183 and 0.7145.
 
 \paragraph{Native-support stability.}
-Freeze these four settings, then draw 200 seven-calendar-day moving-block training samples with seed 543. Each draw keeps whole days and is shared across methods and settings, yielding 800 fitted models. Each refit learns its own preprocessing. A predictor is selected when its standardized coefficient has absolute value above $10^{-8}$. We report support size, selection frequency, and
+Freeze these four settings, then draw 200 seven-calendar-day moving-block samples of the 24,635-article training partition with seed 543. Each draw keeps whole days and is shared across methods and settings, yielding 800 fitted models. Each refit learns its own preprocessing. A predictor is selected when its standardized coefficient has absolute value above $10^{-8}$. We report support size, selection frequency, and
 \begin{equation}
 J(S_b,S_c)=\frac{|S_b\cap S_c|}{|S_b\cup S_c|}.
 \end{equation}
-The 19,900 refit-pair overlaps per setting are dependent: their distributions are descriptive and are not 19,900 independent observations. Empty/empty overlap would be undefined. We additionally report $\widehat\Phi=1-\overline{s_j^2}/[q(1-q)]$, where $s_j^2$ is the sample variance of the selection indicator over refits and $q$ is the mean selected fraction \citep{nogueira2018}. Supports of unequal size remain unequal; neither fixed-$k$ coefficient ranks nor dense supports are presented as sparse variable recovery.
+The 19,900 refit-pair overlaps per setting are dependent: their distributions are descriptive and are not 19,900 independent observations. Empty/empty overlap would be undefined. We additionally report $\widehat\Phi=1-\overline{s_j^2}/[q(1-q)]$, where $s_j^2$ is the sample variance of the selection indicator over refits and $q$ is the mean selected fraction \citep{nogueira2018}. We report each method's native support size. Table~\ref{tab:stability} gives the central 95\% spread of refit-pair Jaccards. For $\widehat\Phi$, 2,000 paired refit-row bootstrap draws (seed 30545) give percentile intervals for finite-refit Monte Carlo uncertainty, conditional on this training dataset and the fixed penalties. Each draw retains all four settings together. These additional summaries use saved coefficients after final release.
 
 \paragraph{Prediction uncertainty and tolerance.}
-We add training-mean and training-median constants, since the median minimizes absolute loss. After freezing all original comparison rules, each model is refitted on all 30,532 development articles and the final holdout is scored once. We report MAE, RMSE, and 95\% percentile intervals from 2,000 seven-day moving-block resamples of held-out losses. Each contrast uses the same sampled days for both methods. Blocks are sampled over calendar days, preserving all articles per day; the last block is truncated. Evaluation seeds are 542 for the checkpoint and 544 for the final holdout.
+We add training-mean and training-median constants, since the median minimizes absolute loss. After freezing all original comparison rules, each model is refitted on all 30,532 development articles and the final holdout is scored once. We report MAE and RMSE with 95\% percentile intervals from 2,000 seven-day moving-block resamples of held-out errors. RMSE intervals are added from saved losses using the same draws as MAE. Each contrast uses the same sampled days for both methods. Blocks are sampled over calendar days, preserving all articles per day; the last block is truncated. Evaluation seeds are 542 for the checkpoint and 544 for the final holdout.
 
 Before final scoring, we fixed $\delta=0.01$ absolute log-MAE, about 1.7\% of the original checkpoint MAE, as a tolerable increase. For each of two predeclared contrasts, minimum and sparse, an upper two-sided 95\% paired interval endpoint below $\delta$ supports this one-sided tolerance criterion. This is neither a zero-margin superiority requirement nor symmetric equivalence. The margin is a design choice without an elicited deployment cost. Intervals condition on fitted models; fixed-penalty refits separately examine training variability and exclude retuning uncertainty.
 
@@ -68,14 +69,14 @@ Figure~\ref{fig:selection} answers which variables are consistently retained. Mi
 
 \begin{table}[h]
 \centering\small
-\caption{Native-support sizes and stability. $\widehat\Phi$ corrects for chance agreement; no pairwise-independence standard errors are claimed.}
+\caption{Native-support stability. Size is mean (range). Brackets for mean $J$ show the central 95\% refit-pair spread. Brackets for $\widehat\Phi$ show conditional 95\% finite-refit Monte Carlo intervals.}
 \label{tab:stability}
-\begin{tabular}{lrrrr}
-\toprule Setting & Mean size & Range & Mean $J$ & $\widehat\Phi$\\\midrule
+\begin{tabular}{lrrr}
+\toprule Setting & Size (range) & Mean $J$ [spread] & $\widehat\Phi$ [MC interval]\\\midrule
 \input{support_rows.tex}
 \end{table}
 
-Dense models have raw overlaps near 0.85 despite chance-corrected stability near 0.29. Sparse lasso has higher descriptive stability than sparse elastic net on both measures. The extra squared penalty therefore does not provide a consistent support-stability improvement here. These summaries do not establish a statistically significant between-method stability difference.
+Dense models have raw overlaps near 0.85 despite chance-corrected stability near 0.29. Sparse lasso has higher descriptive stability than sparse elastic net on both measures. The extra squared penalty therefore does not provide a consistent support-stability improvement here. The paired $\widehat\Phi$ difference (elastic net minus lasso) is $0.0082$ with Monte Carlo interval $[-0.0010,0.0173]$ at minimum-error settings and $-0.0354$ $[-0.0494,-0.0212]$ at sparse settings. These intervals describe this training period and fixed settings. Generalization across new training datasets remains uncertain.
 
 \section{Results: prediction and the cost of sparsity}
 \begin{figure}[h]
@@ -87,10 +88,11 @@ Dense models have raw overlaps near 0.85 despite chance-corrected stability near
 
 \begin{table}[h]
 \centering
-\caption{Single final evaluation on 9,112 articles. Predictions were fitted using development data only. MAE and RMSE are on the natural-log target scale.}
+\caption{Final evaluation on 9,112 articles. MAE and RMSE use the natural-log target scale. Brackets give conditional 95\% seven-day block-bootstrap intervals.}
 \label{tab:prediction}
-\begin{tabular}{lrrr}
-\toprule Predictor & MAE & 95\% MAE interval & RMSE\\\midrule
+\small
+\begin{tabular}{lrr}
+\toprule Predictor & MAE [95\% interval] & RMSE [95\% interval]\\\midrule
 \input{prediction_rows.tex}
 \end{table}
 
@@ -103,7 +105,7 @@ The minimum-error lasso improves on the training mean by $0.062610$ $[0.056671,0
 \paragraph{Answer to the research question.}
 Under the chosen tolerance, elastic net preserves comparable predictive error relative to lasso at both penalty rules. However, it does not consistently improve native-support stability. The sparse elastic-net model predicts slightly better than sparse lasso while retaining more variables and showing lower raw overlap. The comparison supports a stability--sparsity--prediction tradeoff rather than a universally preferred method.
 
-\section{Known-support simulation and exploratory supplements}
+\section{Known-support simulation}
 \paragraph{Simulation design.}
 For each $\rho\in\{0,0.5,0.9\}$ we generate 30 independent datasets, each with 500 training rows and 2,000 fresh test rows. Of 44 standard-normal inputs, five are signals with coefficients $(2,-1.5,1,-1,0.5)$. Each signal $Z_j$ has seven distractors $X_{j\ell}=\rho Z_j+\sqrt{1-\rho^2}\epsilon_{j\ell}$, with independent standard-normal noise; four other inputs are independent noise. The response adds independent $N(0,1)$ noise to the five-signal linear model. Distractors have zero conditional coefficients even though they are marginally associated with the response.
 
@@ -118,12 +120,7 @@ Each dataset is independently retuned using five shuffled folds appropriate for 
 
 At $\rho=0.9$, minimum-error lasso and elastic-net precision are 0.229 and 0.206; sparse precision is 0.319 and 0.268. Sparse recall is 0.980 and 0.987. Thus high recall can coexist with many selected distractors, and elastic net's grouping tendency need not improve exact-feature precision.
 
-\paragraph{Correlation groups: post-release exploration.}
-Using only the first 483 training days, complete-linkage clustering of $1-|\text{Spearman correlation}|$ at distance 0.2 yields 40 groups: four pairs and 36 singletons. A group is selected if any member appears in an existing refit's native support. To account for group size, the null keeps each refit's selected count $k$ and draws a uniform $k$-subset of the 44 features; a group of size $s$ has inclusion probability $1-\binom{44-s}{k}/\binom{44}{k}$. Group Jaccard is compared to 100 such null ensembles. Sparse lasso's observed/null mean overlaps are 0.843/0.129, versus elastic net's 0.820/0.158; grouping does not reverse their descriptive ordering. The CSVs include all group memberships and size-adjusted inclusion frequencies.
-
-\paragraph{Forest: post-release development benchmark.}
-As an exploratory nonlinear reference \citep{breiman2001}, we tune 20 depth/leaf-size settings on the original five training folds: depths $\{3,5,8,12,20\}$, leaf sizes $\{5,20,50,100\}$, 80 trees, and a fixed feature fraction of 0.7. Imputation stays fold-local. \input{forest_result.tex}
-Permutation importance is measured on the checkpoint excluded from the forest fit. We use the proposal's fallback: 200-refit stability remains a lasso--elastic-net comparison; no forest support-stability or final-test claim is made. Both supplements were specified after final-test release and cannot revise the original frozen decisions.
+Training-only correlation groups and an exploratory forest benchmark are reported in Appendix~\ref{sec:supplements}.
 
 \section{Discussion, limitations, and reproducibility}
 The main lesson is to distinguish prediction, reproducibility, and recovery. A dense support can have high raw overlap simply because it excludes few variables. Sparse penalties provide more selective lists, but cost prediction error. On simulated data with known support, correlated proxy variables remain difficult to distinguish from direct signals. Reproducibility of a selected article characteristic is therefore insufficient to recommend a causal intervention.
@@ -132,6 +129,9 @@ Several limitations constrain the findings. This is one publisher and an histori
 
 The 1-SE threshold is heuristic because temporal validation folds are dependent. Fixed-penalty resampling omits the variability of retuning, and support sizes differ across methods. Fixed-$k$ coefficient overlaps measure ranking stability: at sparse top five, exploratory mean overlaps are 0.624 for lasso and 0.648 for elastic net, a different estimand from native support. The expanded elastic-net grid has a larger tuning budget, and its minimum-selected mixture is held fixed when finding the sparser penalty. The $0.01$ tolerance was fixed before final scoring but chosen after the earlier checkpoint and is not calibrated to editorial utility. Two predeclared contrasts have separate intervals without a multiplicity-adjusted joint claim. The simulation is one linear Gaussian design, with only 30 independent repetitions per correlation level.
 
+\paragraph{Conclusion.}
+Elastic net meets the prespecified 0.01 log-MAE tolerance relative to lasso at both penalty rules, with no consistent improvement in native-support stability. At the sparse settings, mean support sizes are 8.50 and 10.35 and Jaccard overlaps are 0.843 and 0.807 for lasso and elastic net. Sparsity increases MAE by 0.0273 and 0.0207 relative to each method's minimum-error setting. The simulation shows that high recall can coexist with low precision under correlated distractors. These results support evaluating prediction, selection size, and reproducibility together.
+
 \paragraph{Changes from the proposal.}
 Instructor feedback expanded three temporal folds to five, added a training-median comparator and a known-support simulation, and required sparse penalty settings. The elastic-net grid was expanded from 20 to 80 configurations. Native supports became the primary comparison; matched-size coefficient rankings are explicitly secondary. The final holdout was released once on November 29, 2026 UTC (November 28 Eastern), before the subsequent exploratory supplements. We used the stated forest-resampling fallback and evaluated the forest only on the checkpoint. These changes and the timing are documented rather than presented as the unchanged initial proposal.
 
@@ -139,8 +139,11 @@ Instructor feedback expanded three temporal folds to five, added a training-medi
 The source, executed notebooks, parameters, coefficient refits, split sizes, simulation replicates, and figures are available at \url{https://github.com/asa287/ESE-5420-project}. The original frozen protocol, one-shot final lock, and final results remain unchanged. The official ZIP is checksum-verified; Python dependencies are pinned. The paper's numeric tables and figures are generated from saved results without scoring models again. The supplementary notebook reproduces the group analysis and displays the forest results. Human review of the interpretation and course submission remains the team's responsibility.
 
 \clearpage
+\section*{Author contributions}
+Samantha worked on data auditing, preprocessing, and correlation analysis. Crystal worked on lasso and elastic-net fitting and tuning. Linglan worked on resampling and evaluation and prepared the initial manuscript. Samantha and Crystal proofread and revised the manuscript. All three members share responsibility for interpretation and the final submission.
+
 \section*{Acknowledgements and AI use}
-Codex/ChatGPT assisted with planning, Python implementation and debugging, execution of analyses, figure preparation, reference checking, and drafting this paper. Team members are responsible for reviewing the code, results, citations, and final submission. Independent human reruns are not claimed here.
+We used Codex/ChatGPT for planning, Python implementation and debugging, analysis execution, figure preparation, reference checking, and manuscript drafting. The authors are responsible for reviewing the code, results, citations, and final submission.
 
 \begin{thebibliography}{9}\small
 \bibitem[Breiman(2001)]{breiman2001} L. Breiman. Random forests. \emph{Machine Learning}, 45:5--32, 2001. \href{https://doi.org/10.1023/A:1010933404324}{doi:10.1023/A:1010933404324}.
@@ -150,4 +153,14 @@ Codex/ChatGPT assisted with planning, Python implementation and debugging, execu
 \bibitem[Tibshirani(1996)]{tibshirani1996} R. Tibshirani. Regression shrinkage and selection via the lasso. \emph{JRSS B}, 58(1):267--288, 1996. \href{https://doi.org/10.1111/j.2517-6161.1996.tb02080.x}{doi:10.1111/j.2517-6161.1996.tb02080.x}.
 \bibitem[Zou and Hastie(2005)]{zou2005} H. Zou and T. Hastie. Regularization and variable selection via the elastic net. \emph{JRSS B}, 67(2):301--320, 2005. \href{https://doi.org/10.1111/j.1467-9868.2005.00503.x}{doi:10.1111/j.1467-9868.2005.00503.x}.
 \end{thebibliography}
+\clearpage
+\appendix
+\section{Post-release exploratory supplements}\label{sec:supplements}
+\paragraph{Correlation groups: post-release exploration.}
+Using only the first 483 training days, complete-linkage clustering of $1-|\text{Spearman correlation}|$ at distance 0.2 yields 40 groups: four pairs and 36 singletons. A group is selected if any member appears in an existing refit's native support. To account for group size, the null keeps each refit's selected count $k$ and draws a uniform $k$-subset of the 44 features; a group of size $s$ has inclusion probability $1-\binom{44-s}{k}/\binom{44}{k}$. Group Jaccard is compared to 100 such null ensembles. Sparse lasso's observed/null mean overlaps are 0.843/0.129, versus elastic net's 0.820/0.158; grouping does not reverse their descriptive ordering. The CSVs include all group memberships and size-adjusted inclusion frequencies.
+
+\paragraph{Forest: post-release development benchmark.}
+As an exploratory nonlinear reference \citep{breiman2001}, we tune 20 depth/leaf-size settings on the original five training folds: depths $\{3,5,8,12,20\}$, leaf sizes $\{5,20,50,100\}$, 80 trees, and a fixed feature fraction of 0.7. Imputation stays fold-local. \input{forest_result.tex}
+Permutation importance is measured on the checkpoint excluded from the forest fit. We use the proposal's fallback: 200-refit stability remains a lasso--elastic-net comparison; no forest support-stability or final-test claim is made. Both supplements were specified after final-test release and cannot revise the original frozen decisions.
+
 \end{document}
