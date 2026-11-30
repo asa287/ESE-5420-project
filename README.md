@@ -2,6 +2,8 @@
 
 ## Completed paper and analysis
 
+- [Analysis Complete submission PDF](draft.pdf), ready to download as `draft.pdf`.
+
 - [English NeurIPS-style paper](paper/main.pdf), with [LaTeX source](paper/main.tex).
 - [Executed project overview](completed_project.ipynb).
 - [Completion and reproduction guide](COMPLETION_README.txt).

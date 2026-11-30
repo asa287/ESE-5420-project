@@ -55,8 +55,8 @@ in analysis_results/environment_lock.txt. From the repository root:
 
     python -m venv .venv
     .venv/bin/python -m pip install -r analysis_requirements.txt
-    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_feedback_analysis.py development
-    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_feedback_analysis.py simulation
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_feedback_analysis.py --stage development
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_feedback_analysis.py --stage simulation
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python run_proposal_completion.py all
     .venv/bin/python make_final_assets.py
 
@@ -84,3 +84,25 @@ The paper does not invent undocumented independent human verification.
 Do not submit the old early draft or the old baseline-only notebook as the
 completed paper. Course-specific final submission/video requirements not
 provided here still need to be checked against the final assignment page.
+
+Analysis Complete revision (November 30, 2026)
+--------------------------------------------
+Submit the repository-root draft.pdf for Analysis Complete. It is byte-identical
+to paper/main.pdf. Exploratory correlation-group and forest details appear in
+Appendix A. Author contributions reflect the team's confirmed roles.
+
+To update only the paper tables and additional uncertainty summaries:
+
+    python make_final_assets.py --tables-only
+
+This uses saved arrays. Phi intervals resample the 200 paired refit rows and
+quantify finite-refit Monte Carlo uncertainty conditional on the original
+training data and fixed penalties. Jaccard brackets show the central refit-pair
+spread. RMSE intervals use the same saved-loss seven-day draws as MAE. The
+method, seeds and input checksums are in paper/uncertainty_summary.json.
+
+The LaTeX source supports pdfLaTeX and Tectonic. With Tectonic installed:
+
+    tectonic paper/main.tex
+
+Copy paper/main.pdf to draft.pdf after compilation and visual inspection.
