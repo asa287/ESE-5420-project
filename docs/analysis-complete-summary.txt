@@ -61,7 +61,7 @@ Stable associations are not causal effects or proof of true feature recovery.
 Artifacts and checks
 paper/main.pdf: six pages of main text, plus acknowledgements/references.
 completed_project.ipynb: executed English overview; four code cells, no errors.
-COMPLETION_README.txt: reproduction, design changes, and scope.
+docs/reproduction-guide.txt: reproduction, design changes, and scope.
 completion_results/completion_validation.json: original primary artifacts
 are byte-identical to commit 09ea83e; the final holdout was not rescored.
 Source/license and AI assistance are disclosed in the paper.

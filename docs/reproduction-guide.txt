@@ -7,7 +7,7 @@ exploratory analyses are separate in completion_results/.
 
 Scope and chronology
 --------------------
-proposal.txt preserves the submitted proposal, including the forest fallback.
+docs/history/proposal.txt preserves the submitted proposal, including the forest fallback.
 The instructor's later feedback takes priority for the primary analysis: use
 native support at minimum-error AND sparser 1-SE settings; do not relabel top-k
 coefficient ranking as feature selection.

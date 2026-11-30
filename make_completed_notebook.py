@@ -13,7 +13,7 @@ Completed analysis overview, including the submitted proposal and instructor fee
 Run from the repository root with the pinned analysis environment. Original tuning,
 800 paired fits, 90 simulation datasets, and final scoring are saved and audited.
 **The final holdout was released once and is not scored by this notebook.**
-Read `COMPLETION_README.txt` for exact reproduction and scope changes. New forest,
+Read [the reproduction guide](docs/reproduction-guide.txt) for exact reproduction and scope changes. New forest,
 correlation-group, and ranking analyses are explicitly post-release exploration.
 """),
 code("""from pathlib import Path
