@@ -18,9 +18,15 @@
   "group_partition_and_frequency_checks": "passed",
   "executed_overview_code_cells": 4,
   "notebook_cell_errors": 0,
-  "paper_total_pages": 7,
+  "paper_total_pages": 8,
   "paper_main_text_pages": 6,
   "paper_acknowledgements_and_references_page": 7,
   "latex_compiled_successfully": true,
-  "rendered_pages_visually_reviewed": 7
+  "rendered_pages_visually_reviewed": 8,
+  "paper_appendix_pages": [
+    8
+  ],
+  "analysis_complete_revision": "2026-11-30",
+  "additional_uncertainty_summary": "paper/uncertainty_summary.json",
+  "submission_pdf_sha256": "53a8e97bafdf8fbd292b88c601edfbf270a9677d62d136a3c4015c11928b1316"
 }
