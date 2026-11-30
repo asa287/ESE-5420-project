@@ -28,5 +28,8 @@
   ],
   "analysis_complete_revision": "2026-11-30",
   "additional_uncertainty_summary": "paper/uncertainty_summary.json",
-  "submission_pdf_sha256": "53a8e97bafdf8fbd292b88c601edfbf270a9677d62d136a3c4015c11928b1316"
+  "submission_pdf_sha256": "facd78da086ecd4e1e01c2e7a32d42e2cd50b6a64d75ca2edd625da642b6a244",
+  "current_manuscript_baseline": "Author-provided PDF revision, November 30, 2026",
+  "paper_source_synchronized": true,
+  "source_revision": "Acknowledgements synchronized with author-provided PDF. Source compilation checked separately from the original uploaded PDF."
 }
