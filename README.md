@@ -8,6 +8,7 @@ We compare lasso and elastic net on the UCI Online News Popularity dataset to se
 
 | What you need | Where to find it |
 | --- | --- |
+| December 4 rehearsal paper | [Read the current paper](paper.pdf) |
 | Analysis Complete submission | [Download the submission PDF](draft.pdf). |
 | Paper source | [LaTeX manuscript](paper/main.tex), [figures and tables](paper/) |
 | Analysis walkthrough | [Executed overview notebook](notebooks/completed_project.ipynb) |
