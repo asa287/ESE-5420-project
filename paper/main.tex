@@ -50,7 +50,7 @@ Freeze these four settings, then draw 200 seven-calendar-day moving-block sample
 \begin{equation}
 J(S_b,S_c)=\frac{|S_b\cap S_c|}{|S_b\cup S_c|}.
 \end{equation}
-The 19,900 refit-pair overlaps per setting are dependent: their distributions are descriptive and are not 19,900 independent observations. Empty/empty overlap would be undefined. We additionally report $\widehat\Phi=1-\overline{s_j^2}/[q(1-q)]$, where $s_j^2$ is the sample variance of the selection indicator over refits and $q$ is the mean selected fraction \citep{nogueira2018}. We report each method's native support size. Table~\ref{tab:stability} gives the central 95\% spread of refit-pair Jaccards. For $\widehat\Phi$, 2,000 paired refit-row bootstrap draws (seed 30545) give percentile intervals for finite-refit Monte Carlo uncertainty, conditional on this training dataset and the fixed penalties. Each draw retains all four settings together. These additional summaries use saved coefficients after final release.
+The 19,900 refit-pair overlaps per setting are dependent: their distributions are descriptive and are not 19,900 independent observations. Empty/empty overlap would be undefined. We additionally report $\widehat\Phi=1-\overline{s_j^2}/[q(1-q)]$, where $s_j^2$ is the sample variance of the selection indicator over refits, the bar averages across the 44 predictors, and $q$ is the mean selected fraction \citep{nogueira2018}. We report each method's native support size. Table~\ref{tab:stability} gives the central 95\% spread of refit-pair Jaccards. For $\widehat\Phi$, 2,000 paired refit-row bootstrap draws (seed 30545) give percentile intervals for finite-refit Monte Carlo uncertainty, conditional on this training dataset and the fixed penalties. Each draw retains all four settings together. These additional summaries use saved coefficients after final release.
 
 \paragraph{Prediction uncertainty and tolerance.}
 We add training-mean and training-median constants, since the median minimizes absolute loss. After freezing all original comparison rules, each model is refitted on all 30,532 development articles and the final holdout is scored once. We report MAE and RMSE with 95\% percentile intervals from 2,000 seven-day moving-block resamples of held-out errors. RMSE intervals are added from saved losses using the same draws as MAE. Each contrast uses the same sampled days for both methods. Blocks are sampled over calendar days, preserving all articles per day; the last block is truncated. Evaluation seeds are 542 for the checkpoint and 544 for the final holdout.
@@ -100,7 +100,7 @@ Minimum-error elastic net and lasso have almost identical prediction errors. The
 
 Sparsity has a measurable cost. Relative to its own minimum-error model, sparse lasso increases final MAE by $0.027321$ $[0.022873,0.032165]$; sparse elastic net increases it by $0.020749$ $[0.016787,0.024914]$. Both increases exceed $0.01$. Thus the result that elastic net is within tolerance of lasso at a given rule does not mean that choosing the sparse rule is free of predictive cost.
 
-The minimum-error lasso improves on the training mean by $0.062610$ $[0.056671,0.069386]$ and on the median by $0.021101$ $[0.013267,0.028692]$. The latter is about 3.2\% of the median's MAE, so the practical gain is modest. On the earlier checkpoint, lasso's gain over the mean was $0.061739$, versus $0.035813$ over the median. These are improvements in log-scale error, not percentages of shares predicted correctly.
+The minimum-error lasso improves on the training mean by $0.062610$ $[0.056671,0.069386]$ and on the median by $0.021101$ $[0.013267,0.028692]$. The latter is about 3.2\% of the median's MAE, so the practical gain is modest. Checkpoint gains were modest: $0.0617$ $[0.0533,0.0682]$ over the mean and $0.0358$ $[0.0301,0.0424]$ over the median (paired 95\% block-bootstrap intervals). These are improvements in log-scale error, not percentages of shares predicted correctly.
 
 \paragraph{Answer to the research question.}
 Under the chosen tolerance, elastic net preserves comparable predictive error relative to lasso at both penalty rules. However, it does not consistently improve native-support stability. The sparse elastic-net model predicts slightly better than sparse lasso while retaining more variables and showing lower raw overlap. The comparison supports a stability--sparsity--prediction tradeoff rather than a universally preferred method.
@@ -114,11 +114,11 @@ Each dataset is independently retuned using five shuffled folds appropriate for 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{images/simulation_precision_recall.png}
-\caption{True-support recovery under correlated distractors. Bars are 95\% dataset-bootstrap intervals. Higher correlation lowers precision; sparse penalties improve precision while retaining high recall in this design. Recall uses a restricted vertical axis. Horizontal offsets distinguish methods at the same correlation. These results are simulated and do not assign true support to the article data.}
+\caption{True-support recovery under correlated distractors. Bars are 95\% dataset-bootstrap intervals. Precision falls as distractor correlation rises. Recall uses a restricted vertical axis. Horizontal offsets distinguish methods at the same correlation. These results are simulated and do not assign true support to the article data.}
 \label{fig:simulation}
 \end{figure}
 
-At $\rho=0.9$, minimum-error lasso and elastic-net precision are 0.229 and 0.206; sparse precision is 0.319 and 0.268. Sparse recall is 0.980 and 0.987. Thus high recall can coexist with many selected distractors, and elastic net's grouping tendency need not improve exact-feature precision.
+At $\rho=0.9$, sparse penalties increased mean precision over the minimum-error settings by 0.089 $[0.066,0.113]$ for lasso and 0.062 $[0.046,0.080]$ for elastic net. Both paired 95\% percentile intervals exclude zero (2,000 resamples of the 30 datasets, seed 5420). Sparse recall was 0.980 and 0.987, respectively, despite precision of only 0.319 and 0.268.
 
 Training-only correlation groups and an exploratory forest benchmark are reported in Appendix~\ref{sec:supplements}.
 
